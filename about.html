@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Hunar Hub KV No. 4 Sagar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-bean: #7f5539;
+            --camel: #a68a64;
+            --almond-cream: #ede0d4;
+            --dusty-olive: #656d4a;
+            --ebony: #414833;
+            --white: #ffffff;
+            --soft-shadow: 0 10px 30px rgba(65, 72, 51, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--almond-cream); 
+            color: var(--ebony);
+            line-height: 1.6;
+        }
+
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(237, 224, 212, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ebony);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .about-hero {
+            padding: 100px 8% 60px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 20px;
+        }
+
+        .school-grid {
+            padding: 60px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .school-image {
+            background: var(--camel);
+            height: 400px;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .school-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .content-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .content-card h2 { font-family: 'Space Grotesk'; color: var(--dusty-olive); margin-bottom: 20px; }
+
+        .teacher-section {
+            padding: 80px 8%;
+            background: var(--ebony);
+            color: var(--almond-cream);
+            margin: 50px 0;
+            border-radius: 60px;
+        }
+
+        .teacher-flex {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .teacher-image-wrap {
+            flex: 1;
+            height: 400px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid var(--camel);
+        }
+
+        .teacher-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        .teacher-info span { color: var(--camel); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; }
+        .teacher-info h2 { font-family: 'Space Grotesk'; font-size: 2.5rem; margin: 10px 0 20px; }
+
+        /* --- NEW: UPDATE LOG SECTION --- */
+        .log-section {
+            padding: 60px 8%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .log-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--coffee-bean);
+        }
+
+        .log-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .log-entry {
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--almond-cream);
+        }
+
+        .log-entry:last-child { border: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .log-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .version { font-weight: 800; color: var(--dusty-olive); font-family: 'Space Grotesk'; }
+        .date { font-size: 0.85rem; color: var(--camel); font-weight: 600; }
+        .log-entry p { font-size: 0.95rem; color: var(--ebony); opacity: 0.8; }
+
+        /* Developer Credit Section */
+        .dev-section {
+            padding: 80px 8% 100px;
+            text-align: center;
+        }
+
+        .dev-badge {
+            display: inline-block;
+            background: var(--white);
+            padding: 40px 60px;
+            border-radius: 30px;
+            border: 2px solid var(--camel);
+            box-shadow: var(--soft-shadow);
+        }
+
+        .dev-badge h3 { font-family: 'Space Grotesk'; font-size: 1.8rem; margin-bottom: 10px; }
+        .brand-name { color: var(--dusty-olive); font-weight: 800; }
+
+        footer {
+            background: var(--ebony);
+            color: var(--almond-cream);
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        @media (max-width: 968px) {
+            .school-grid, .teacher-flex { grid-template-columns: 1fr; flex-direction: column; text-align: center; }
+            .log-meta { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">HUNAR.HUB</a>
+        <div style="display: flex; gap: 30px;">
+            <a href="index.html" style="text-decoration: none; color: var(--ebony); font-weight: 600;">Home</a>
+            <a href="resources.html" style="text-decoration: none; color: var(--ebony); font-weight: 600;">Library</a>
+        </div>
+    </nav>
+
+    <header class="about-hero">
+        <p style="color: var(--camel); font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">The Institution</p>
+        <h1>Crafting Excellence at Sagar.</h1>
+    </header>
+
+    <section class="school-grid">
+        <div class="school-image">
+            <img src="assets\OIP.jpg" alt="School Campus">
+        </div>
+        <div class="content-card">
+            <h2>KV No. 4 DHSGVV Sagar</h2>
+            <p>Situated in the heart of the Dr. Harisingh Gour Vishwavidyalaya campus, Kendriya Vidyalaya No. 4 is a premier institution dedicated to the holistic growth of students. Under the Hunar Hub initiative, we are redefining vocational education for the modern era.</p>
+            <br>
+            <p>Our campus serves as a hub for creativity, where traditional knowledge meets technological advancement, preparing the leaders of tomorrow.</p>
+        </div>
+    </section>
+
+    <section class="teacher-section">
+        <div class="teacher-flex">
+            <div class="teacher-image-wrap">
+                <img src="assets/Pfp.jpg" alt="Mr. Khemraj Nandanwar Profile">
+            </div>
+            <div class="teacher-info" style="flex: 1.5;">
+                <span>Project Lead & Mentor</span>
+                <h2>Mr. Khemraj Nandanwar</h2>
+                <p>As the <strong>TGT Work Experience</strong> and lead <strong>Vocational Education Teacher</strong>, Mr. Nandanwar is the driving force behind the 'Hunar Hub' implementation at KV No. 4 Sagar.</p>
+                <p>With a passion for practical pedagogy, he mentors students across middle school to master skills ranging from Agri-tech to Electrical engineering, ensuring every child finds their unique vocation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="log-section">
+        <h2 class="log-title">Project Update Log</h2>
+        <div class="log-container">
+            <div class="log-entry">
+                <div class="log-meta">
+                    <span class="version">v1.2.0 - Resource Expansion</span>
+                    <span class="date">February 2026</span>
+                </div>
+                <p>Integrated full Class VI Dossier templates. Reorganized Library sidebar for better curriculum mapping and updated "Animation & Games" module links.</p>
+            </div>
+            <div class="log-entry">
+                <div class="log-meta">
+                    <span class="version">v1.1.0 - UI Overhaul</span>
+                    <span class="date">January 2026</span>
+                </div>
+                <p>Migration to 'Plus Jakarta Sans' typography. Implemented the Bento-grid layout for class selection and the floating dock navigation system.</p>
+            </div>
+            <div class="log-entry">
+                <div class="log-meta">
+                    <span class="version">v1.0.0 - Genesis</span>
+                    <span class="date">December 2025</span>
+                </div>
+                <p>Initial launch of the Hunar Hub portal for KV No. 4 Sagar. Core vocational modules for Classes VI-VIII established.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="dev-section">
+        <div class="dev-badge">
+            <p>Designed & Developed by</p>
+            <h3><span class="brand-name">CodeVogue</span></h3>
+            <p>Lead Engineer: Tanish</p>
+            <div style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">Modern Web Solutions for Education</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Hunar Hub Portal | KV No. 4 Sagar</p>
+    </footer>
+
+</body>
+</html>

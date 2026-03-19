@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Document Suite | Hunar Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-bean: #7f5539;
+            --camel: #a68a64;
+            --almond-cream: #ede0d4;
+            --ebony: #414833;
+            --white: #ffffff;
+        }
+
+        /* --- UI STYLES --- */
+        body { background: var(--almond-cream); margin: 0; padding: 100px 0 40px; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ebony); scroll-behavior: smooth; }
+
+        .control-bar {
+            position: fixed; top: 0; width: 100%; background: rgba(237, 224, 212, 0.9);
+            backdrop-filter: blur(10px); padding: 20px 5%; display: flex;
+            justify-content: space-between; align-items: center; z-index: 1000;
+            border-bottom: 1px solid rgba(127, 85, 57, 0.2);
+        }
+
+        .print-btn {
+            background: var(--ebony); color: white; border: none; padding: 12px 25px;
+            border-radius: 12px; cursor: pointer; font-weight: 800; font-family: 'Space Grotesk'; transition: 0.3s;
+        }
+
+        .print-btn:hover { background: var(--coffee-bean); transform: scale(1.05); }
+
+        /* A4 PAPER SIMULATION */
+        .doc-sheet {
+            background: white; width: 210mm; min-height: 297mm; margin: 0 auto 60px; 
+            padding: 20mm; box-shadow: 0 20px 50px rgba(65, 72, 51, 0.15); 
+            position: relative; box-sizing: border-box; border-radius: 4px; page-break-after: always;
+        }
+
+        /* DOCUMENT INTERNALS */
+        .doc-header { text-align: center; border-bottom: 3px solid var(--ebony); padding-bottom: 20px; margin-bottom: 30px; }
+        .doc-header h1 { font-family: 'Space Grotesk'; font-size: 1.8rem; margin: 0; color: var(--ebony); text-transform: uppercase; }
+        .doc-header p { margin: 8px 0 0; font-size: 0.8rem; letter-spacing: 2px; color: var(--camel); font-weight: 800; text-transform: uppercase; }
+        
+        h2 { font-family: 'Space Grotesk'; border-left: 6px solid var(--camel); padding-left: 15px; margin-top: 35px; font-size: 1.2rem; text-transform: uppercase; color: var(--ebony); }
+        .field { margin-bottom: 25px; border-bottom: 1px dotted #ccc; padding-bottom: 8px; font-family: 'Courier Prime'; font-size: 1rem; }
+        .field label { font-family: 'Plus Jakarta Sans'; font-weight: 800; margin-right: 10px; font-size: 0.85rem; text-transform: uppercase; color: var(--coffee-bean); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; font-size: 0.9rem; }
+        th { background: #f9f6f3; font-family: 'Space Grotesk'; font-weight: 700; }
+        
+        .box-area { border: 1px solid #ddd; height: 180px; margin-top: 10px; border-radius: 8px; }
+
+        /* PORTFOLIO COVER */
+        #portfolio { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 20px solid var(--almond-cream); min-height: 257mm;}
+        .portfolio-title { font-family: 'Space Grotesk'; font-size: 3.5rem; color: var(--ebony); line-height: 1.1; margin: 40px 0; font-weight: 800; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .doc-sheet { box-shadow: none; margin: 0; width: 100%; border: none; padding: 15mm; }
+            .control-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="control-bar">
+    <a href="resources.html" style="text-decoration: none; color: var(--ebony); font-weight: 700;">← Back to Library</a>
+    <button class="print-btn" onclick="window.print()">PRINT FULL RESOURCE PACK</button>
+</div>
+
+<div class="doc-sheet" id="logbook">
+    <div class="doc-header">
+        <h1>Vocational Project Logbook</h1>
+        <p>KV No. 4 DHSGVV Campus Sagar</p>
+    </div>
+    <div class="field"><label>Student Name:</label> _________________________________________________</div>
+    <div class="field"><label>Class & Section:</label> _______________________ &nbsp;&nbsp; <label>Roll No:</label> _________</div>
+    <div class="field"><label>Project Title:</label> __________________________________________________</div>
+    <h2>Daily Activity Log</h2>
+    <table>
+        <tr><th style="width: 15%">Date</th><th>Detailed Activity Description</th><th style="width: 15%">Time</th><th style="width: 20%">Teacher Sign</th></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+        <tr style="height: 60px"><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <h2>Final Teacher Remarks & Assessment</h2>
+    <div class="box-area"></div>
+</div>
+
+<div class="doc-sheet" id="observation">
+    <div class="doc-header">
+        <h1>Scientific Observation Record</h1>
+        <p>Department of Vocational Education</p>
+    </div>
+    <div class="field"><label>Project / Experiment Name:</label> _______________________________________________</div>
+    <div class="field"><label>Start Date:</label> _____________________ &nbsp;&nbsp; <label>End Date:</label> _____________________</div>
+    <h2>Data Collection Table</h2>
+    <table>
+        <tr><th style="width: 15%">Day</th><th>Parameter 1 (e.g. Height/Growth)</th><th>Parameter 2 (e.g. Color/Status)</th><th>Observations & Notes</th></tr>
+        <tr style="height: 50px"><td>Day 1</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>Day 3</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>Day 5</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>Day 7</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>Day 10</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>Day 15</td><td></td><td></td><td></td></tr>
+    </table>
+    <h2>Conclusion & Learning Outcome</h2>
+    <div class="box-area" style="height: 220px;"></div>
+</div>
+
+<div class="doc-sheet" id="request">
+    <div class="doc-header">
+        <h1>Lab Equipment Request Form</h1>
+        <p>Official Requisition for Student Projects</p>
+    </div>
+    <div class="field"><label>Requester Name:</label> _______________________________________</div>
+    <div class="field"><label>Date Required:</label> _________________________________________</div>
+    <h2>Items Required</h2>
+    <table>
+        <tr><th style="width: 10%">S.No.</th><th>Item Name / Specification</th><th style="width: 15%">Quantity</th><th>Reason for Use</th></tr>
+        <tr style="height: 50px"><td>1</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>2</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>3</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>4</td><td></td><td></td><td></td></tr>
+        <tr style="height: 50px"><td>5</td><td></td><td></td><td></td></tr>
+    </table>
+    <div style="margin-top: 100px; display: flex; justify-content: space-between;">
+        <div style="text-align: center;">_______________________<br><strong>Student Signature</strong></div>
+        <div style="text-align: center;">_______________________<br><strong>Lab In-Charge Signature</strong></div>
+    </div>
+</div>
+
+<div class="doc-sheet" id="portfolio">
+    <div style="font-size: 6rem; margin-bottom: 20px;">📘</div>
+    <p style="font-weight: 800; letter-spacing: 4px; color: var(--camel); font-size: 1.2rem;">KENDRIYA VIDYALAYA NO. 4 SAGAR</p>
+    <h1 class="portfolio-title">VOCATIONAL<br>EDUCATION<br>PORTFOLIO</h1>
+    <div style="font-weight: 800; color: var(--coffee-bean); border: 3px solid var(--coffee-bean); padding: 10px 30px; font-size: 1.5rem; margin: 20px 0;">SESSION 2025-26</div>
+    
+    <div style="text-align: left; width: 75%; margin-top: 60px; line-height: 3; font-size: 1.2rem; border-top: 1px solid #ddd; padding-top: 40px;">
+        <p><strong>NAME:</strong> ___________________________________</p>
+        <p><strong>CLASS & SEC:</strong> ____________________________</p>
+        <p><strong>ROLL NO:</strong> _________________________________</p>
+        <p><strong>SUBJECT:</strong> WORK EDUCATION / VOCATIONAL</p>
+        <p><strong>MENTOR:</strong> MR. KHEMRAJ NANDANWAR</p>
+    </div>
+</div>
+
+<div class="doc-sheet" id="marking">
+    <div class="doc-header">
+        <h1>Internal Assessment Matrix</h1>
+        <p>Standardized Evaluation Criteria</p>
+    </div>
+    <h2>Evaluation Breakdown (50 Marks)</h2>
+    <table>
+        <tr><th style="width: 30%">Criteria</th><th style="width: 15%">Marks</th><th>Assessment Performance Indicators</th></tr>
+        <tr><td><strong>Portfolio / Logbook</strong></td><td>10</td><td>Regularity, neatness, and completeness of daily entries.</td></tr>
+        <tr><td><strong>Practical Skill</strong></td><td>20</td><td>Execution of tasks, proper tool handling, and safety adherence.</td></tr>
+        <tr><td><strong>Viva Voce</strong></td><td>10</td><td>Conceptual knowledge and ability to defend project choices.</td></tr>
+        <tr><td><strong>Innovation / Creativity</strong></td><td>10</td><td>Originality of project or effective use of recycled materials.</td></tr>
+    </table>
+    <h2 style="margin-top: 50px;">Grading Scale</h2>
+    <ul style="line-height: 2.5; font-weight: 700;">
+        <li>A+ (Outstanding): 45 - 50 Marks</li>
+        <li>A (Excellent): 35 - 44 Marks</li>
+        <li>B (Good): 25 - 34 Marks</li>
+        <li>C (Needs Improvement): Below 25 Marks</li>
+    </ul>
+</div>
+
+<div class="doc-sheet" id="calendar">
+    <div class="doc-header">
+        <h1>Yearly Activity Calendar 2026</h1>
+        <p>Vocational Education Schedule</p>
+    </div>
+    <h2>Term I (April - September)</h2>
+    <table>
+        <tr><th style="width: 20%">Month</th><th>Activity Theme</th><th>Target Class</th></tr>
+        <tr><td>April</td><td>Lab Orientation, Safety Protocols & Basic Tools</td><td>VI - VIII</td></tr>
+        <tr><td>May</td><td>Summer Project: "Sustainable Crafts"</td><td>VI - VIII</td></tr>
+        <tr><td>July</td><td>Gardening: Soil Preparation & Seed Sowing</td><td>VI</td></tr>
+        <tr><td>August</td><td>Intro to Circuits: LED & Battery Basics</td><td>VII</td></tr>
+        <tr><td>September</td><td>Hydroponics: Setting up the Kratky Method</td><td>VIII</td></tr>
+    </table>
+    <h2>Term II (October - March)</h2>
+    <table>
+        <tr><th style="width: 20%">Month</th><th>Activity Theme</th><th>Target Class</th></tr>
+        <tr><td>October</td><td>Festive Electronics & Paper Engineering</td><td>VI - VIII</td></tr>
+        <tr><td>November</td><td>Annual Skill Exhibition Preparations</td><td>Selected</td></tr>
+        <tr><td>December</td><td>Electronics: Advanced Soldering Workshop</td><td>VIII</td></tr>
+        <tr><td>January</td><td>Tech Fair & Innovation Hackathon</td><td>Open</td></tr>
+        <tr><td>February</td><td>Final Assessment & Portfolio Submission</td><td>VI - VIII</td></tr>
+    </table>
+</div>
+
+<div class="doc-sheet" id="bagless">
+    <div class="doc-header">
+        <h1>Bagless Day Activity Plan</h1>
+        <p>10-Day Skill Enhancement Framework</p>
+    </div>
+    <table>
+        <tr><th style="width: 15%">Day</th><th>Activity Name</th><th>Core Skills Covered</th></tr>
+        <tr><td>Day 1</td><td>Pottery & Clay Modeling</td><td>Creativity, Hand-eye coordination</td></tr>
+        <tr><td>Day 2</td><td>Basic Carpentry</td><td>Measurement, Sawing, Safety basics</td></tr>
+        <tr><td>Day 3</td><td>Gardening 101</td><td>Eco-awareness, Planting techniques</td></tr>
+        <tr><td>Day 4</td><td>Electrical Repair</td><td>Plug wiring, Fuse fixing, Wire stripping</td></tr>
+        <tr><td>Day 5</td><td>Paper Engineering</td><td>Structural design, Origami math</td></tr>
+        <tr><td>Day 6</td><td>First Aid & Fire Safety</td><td>Emergency response, Bandaging</td></tr>
+        <tr><td>Day 7</td><td>Local Industry Visit</td><td>Industrial exposure & observation</td></tr>
+        <tr><td>Day 8</td><td>Cooking without Fire</td><td>Nutrition, Hygiene, Presentation</td></tr>
+        <tr><td>Day 9</td><td>Basic Electronics & Circuits</td><td>LED wiring, Battery connections</td></tr>
+        <tr><td>Day 10</td><td>Reflection & Portfolio Presentation</td><td>Communication, Self-assessment</td></tr>
+    </table>
+    <p style="margin-top: 30px; font-style: italic; font-size: 0.8rem;">* Activities are subject to change based on resource availability and school schedule.</p>
+</div>
+
+<div class="doc-sheet" id="safety">
+    <div class="doc-header">
+        <h1 style="color:#d62828;">⚠️ LAB SAFETY MANUAL v2.0</h1>
+        <p>Mandatory Conduct & Safety Guidelines</p>
+    </div>
+    <h2>1. General Laboratory Rules</h2>
+    <ul style="line-height: 2.2;">
+        <li>Students must never enter the lab without a teacher present.</li>
+        <li>Bags and heavy belongings must be kept in designated areas.</li>
+        <li>Tie back long hair and secure loose clothing before working with tools.</li>
+        <li>No running, pushing, or practical jokes are permitted in the lab area.</li>
+    </ul>
+    <h2>2. Tool & Electrical Safety</h2>
+    <ul style="line-height: 2.2;">
+        <li>Always inspect tools for damage before use.</li>
+        <li>Hands must be completely dry before operating any electrical switches.</li>
+        <li>Never leave a soldering iron or power tool unattended while turned on.</li>
+        <li>Carry sharp objects with the point facing downwards.</li>
+    </ul>
+    <div style="border: 4px solid #d62828; padding: 30px; text-align: center; margin-top: 50px; border-radius: 15px;">
+        <h2 style="margin-top:0; border:none; color:#d62828;">EMERGENCY PROTOCOL</h2>
+        <p style="font-weight: 800; font-size: 1.1rem;">FIRST AID KIT: LOCATED AT TEACHER'S DESK<br>FIRE EXTINGUISHER: LOCATED AT MAIN ENTRANCE</p>
+    </div>
+</div>
+
+</body>
+</html>

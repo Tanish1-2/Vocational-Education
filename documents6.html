@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFFICIAL PORTFOLIO | Hunar Hub CLASS VI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Courier+Prime&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --maroon: #630000; --gold: #B8860B; --gray: #f4f4f4; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; }
+        body { background: #333; margin: 0; padding: 40px 0; font-family: 'Montserrat', sans-serif; }
+        
+        .doc-sheet {
+            background: white; width: 210mm; min-height: 297mm; 
+            margin: 0 auto 50px; padding: 20mm;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5); position: relative;
+            page-break-after: always; overflow: hidden;
+        }
+
+        /* Official Header Style */
+        .header { text-align: center; border: 2px solid var(--maroon); padding: 15px; margin-bottom: 25px; position: relative; }
+        .header h1 { font-family: 'Cinzel'; font-size: 1.4rem; color: var(--maroon); margin: 0; letter-spacing: 1px; }
+        .header p { font-size: 0.75rem; font-weight: 700; margin: 5px 0; color: #444; text-transform: uppercase; }
+        .ch-badge { position: absolute; top: -10px; right: 20px; background: var(--maroon); color: white; padding: 5px 15px; font-weight: 900; font-size: 0.8rem; }
+
+        /* Section Headings */
+        h2 { font-family: 'Cinzel'; font-size: 1rem; background: var(--gray); border-left: 5px solid var(--maroon); padding: 8px 12px; margin: 25px 0 15px; color: var(--maroon); }
+        
+        /* Form Fields */
+        .field-row { display: flex; gap: 20px; margin-bottom: 15px; }
+        .field { flex: 1; border-bottom: 1px solid #ccc; padding-bottom: 5px; font-family: 'Courier Prime'; font-size: 0.95rem; }
+        .field label { font-family: 'Montserrat'; font-weight: 700; font-size: 0.8rem; color: #666; display: block; margin-bottom: 2px; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #444; padding: 10px; text-align: left; font-size: 0.85rem; }
+        th { background: #eee; font-family: 'Cinzel'; font-size: 0.7rem; }
+
+        /* Content Blocks */
+        .box { border: 1px solid #444; min-height: 100px; margin-top: 10px; padding: 10px; font-family: 'Courier Prime'; }
+        .canvas-area { border: 2px dashed #bbb; height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #999; text-align: center; background: #fafafa; }
+        
+        .footer-sign { margin-top: 50px; display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; }
+
+        .print-btn { position: fixed; top: 20px; right: 20px; background: var(--gold); color: white; border: none; padding: 15px 30px; cursor: pointer; font-weight: 900; font-family: 'Cinzel'; box-shadow: 0 5px 15px rgba(0,0,0,0.4); z-index: 1000; }
+
+        @media print { .print-btn { display: none; } body { background: white; padding: 0; } .doc-sheet { box-shadow: none; margin: 0; width: 100%; } }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ PRINT FULL DOSSIER</button>
+
+<div class="doc-sheet" id="ch1">
+    <div class="header">
+        <div class="ch-badge">UNIT 1</div>
+        <h1>CHAPTER 1: SCHOOL KITCHEN GARDEN</h1>
+        <p>PM SHRI KENDRIYA VIDYALAYA NO. 1 SAGAR | VOCATIONAL LOG</p>
+    </div>
+    <div class="field-row">
+        <div class="field"><label>STUDENT NAME</label>__________________________</div>
+        <div class="field"><label>ROLL NO</label>___________</div>
+    </div>
+    <h2>SOWING & GERMINATION DETAILS</h2>
+    <div class="field-row">
+        <div class="field"><label>CROP/VEGETABLE NAME</label>________________</div>
+        <div class="field"><label>DATE OF SOWING</label>________________</div>
+    </div>
+    <h2>WEEKLY OBSERVATION TABLE</h2>
+    <table>
+        <thead><tr><th>WEEK</th><th>HEIGHT (cm)</th><th>NO. OF LEAVES</th><th>SOIL MOISTURE</th><th>REMARKS/CHANGES</th></tr></thead>
+        <tbody>
+            <tr style="height:45px"><td>WEEK 1</td><td></td><td></td><td></td><td></td></tr>
+            <tr style="height:45px"><td>WEEK 2</td><td></td><td></td><td></td><td></td></tr>
+            <tr style="height:45px"><td>WEEK 3</td><td></td><td></td><td></td><td></td></tr>
+            <tr style="height:45px"><td>WEEK 4</td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+    </table>
+    <h2>CULTURAL PRACTICES (WEEDING/MANURING)</h2>
+    <div class="box">Record dates of weeding, addition of compost, or any pest control measures used:</div>
+    <div class="footer-sign"><span>Date: ____________</span><span>Teacher's Signature: ________________</span></div>
+</div>
+
+<div class="doc-sheet" id="ch2">
+    <div class="header">
+        <div class="ch-badge">UNIT 1</div>
+        <h1>CHAPTER 2: BIODIVERSITY REGISTER</h1>
+        <p>DOCUMENTATION OF LOCAL FLORA AND FAUNA</p>
+    </div>
+    <h2>SPECIES IDENTIFICATION</h2>
+    <div class="field-row">
+        <div class="field"><label>LOCAL/COMMON NAME</label>________________________________</div>
+        <div class="field"><label>HABITAT</label>________________________</div>
+    </div>
+    <h2>MORPHOLOGICAL OBSERVATIONS</h2>
+    <table>
+        <tr><th width="30%">PART</th><th>DETAILED DESCRIPTION (COLOR, SHAPE, TEXTURE)</th></tr>
+        <tr><td>LEAF / WINGS</td><td style="height:40px"></td></tr>
+        <tr><td>STEM / BODY</td><td style="height:40px"></td></tr>
+        <tr><td>FLOWER / EYES</td><td style="height:40px"></td></tr>
+    </table>
+    <h2>ILLUSTRATION / SPECIMEN PRESSING</h2>
+    <div class="canvas-area">DRAW OR PASTE SPECIMEN HERE<br><small>(Use pencil for scientific sketching)</small></div>
+</div>
+
+<div class="doc-sheet" id="ch3">
+    <div class="header">
+        <div class="ch-badge">UNIT 2</div>
+        <h1>CHAPTER 3: MEASUREMENT & MAKER SKILLS</h1>
+        <p>HANDLING TOOLS AND PRECISION INSTRUMENTS</p>
+    </div>
+    <h2>INSTRUMENT FAMILIARIZATION</h2>
+    <table>
+        <tr><th>INSTRUMENT</th><th>LEAST COUNT</th><th>APPLICATION IN PROJECT</th></tr>
+        <tr><td>STEEL RULE</td><td></td><td></td></tr>
+        <tr><td>MEASURING TAPE</td><td></td><td></td></tr>
+        <tr><td>CALIPER (Optional)</td><td></td><td></td></tr>
+    </table>
+    <h2>PRACTICAL EXERCISE: WORKPIECE LAYOUT</h2>
+    <div class="box" style="min-height:200px">Sketch the layout of your proposed wooden or cardboard model with precise dimensions in mm:</div>
+    <h2>SAFETY COMPLIANCE</h2>
+    <p style="font-size:0.8rem;">[ ] Handled tools with dry hands<br>[ ] Kept floor clear of debris<br>[ ] Stored tools back in shadow board</p>
+    <div class="footer-sign"><span>Student Sign: __________</span><span>Lab In-Charge: ________________</span></div>
+</div>
+
+<div class="doc-sheet" id="ch4">
+    <div class="header">
+        <div class="ch-badge">UNIT 2</div>
+        <h1>CHAPTER 4: ANIMATION AND GAMES</h1>
+        <p>INTRODUCTION TO COMPUTATIONAL THINKING & SCRATCH</p>
+    </div>
+    <h2>GAME DESIGN CONCEPT</h2>
+    <div class="field"><label>GAME TITLE</label>________________________________________________</div>
+    <div class="field"><label>SPRITE/CHARACTER NAME</label>________________________________________</div>
+    
+    <h2>STORYBOARD / ALGORITHM</h2>
+    <div class="canvas-area" style="height:300px;">SKETCH YOUR GAME SCREEN / SPRITE COSTUMES</div>
+
+    <h2>BLOCK LOGIC (PSEUDOCODE)</h2>
+    <table>
+        <tr><th width="30%">EVENT</th><th>ACTION / CODE LOGIC</th></tr>
+        <tr><td>When Flag Clicked</td><td></td></tr>
+        <tr><td>Movement Logic</td><td></td></tr>
+        <tr><td>Score/Winning Condition</td><td></td></tr>
+    </table>
+    <div class="field" style="margin-top:20px;"><label>SOFTWARE USED</label> (Scratch / PictoBlox / Other): ________________</div>
+</div>
+
+<div class="doc-sheet" id="ch5">
+    <div class="header">
+        <div class="ch-badge">UNIT 3</div>
+        <h1>CHAPTER 5: THE SCHOOL MUSEUM</h1>
+        <p>CURATION AND DOCUMENTATION OF HERITAGE</p>
+    </div>
+    <h2>ARTIFACT CATALOGING</h2>
+    <div class="field-row">
+        <div class="field"><label>ARTIFACT NAME</label>__________________________</div>
+        <div class="field"><label>CATALOG ID</label>___________</div>
+    </div>
+    <h2>HISTORICAL BACKGROUND</h2>
+    <div class="box" style="min-height:300px;">Write the story of this artifact. Who owned it? What was its purpose? How was it manufactured?</div>
+    <h2>PRESERVATION STATUS</h2>
+    <p>Describe current condition: __________________________________________________</p>
+    <p>Cleaning method used: ________________________________________________________</p>
+</div>
+
+<div class="doc-sheet" id="ch6">
+    <div class="header">
+        <div class="ch-badge">UNIT 3</div>
+        <h1>CHAPTER 6: FIRELESS COOKING</h1>
+        <p>NUTRITION, HYGIENE, AND CULINARY SKILLS</p>
+    </div>
+    <h2>MENU PLANNING</h2>
+    <div class="field"><label>DISH PREPARED</label>________________________________________________</div>
+    <h2>INGREDIENTS & NUTRITION</h2>
+    <table>
+        <tr><th>INGREDIENT</th><th>QUANTITY</th><th>PRIMARY NUTRIENT (Vitamins/Minerals)</th></tr>
+        <tr style="height:35px"><td></td><td></td><td></td></tr>
+        <tr style="height:35px"><td></td><td></td><td></td></tr>
+        <tr style="height:35px"><td></td><td></td><td></td></tr>
+    </table>
+    <h2>HYGIENE & PRESENTATION</h2>
+    <div class="box">Explain the steps taken to ensure food safety and how you garnished the final dish:</div>
+    <div class="footer-sign"><span>Marks Awarded: ____/10</span><span>Examiner: ________________</span></div>
+</div>
+
+</body>
+</html>

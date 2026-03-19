@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Kitchen Garden | Hunar Hub VI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --earth: #382c26;
+            --clay: #a68a64;
+            --cream: #f4efe9;
+            --leaf: #4a5d23;
+            --moss: #2d3b1f;
+            --white: #ffffff;
+            --accent: #d4a373;
+            --charcoal: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--earth); 
+            color: var(--cream); 
+            overflow-x: hidden;
+        }
+
+        /* --- IMMERSIVE NAV --- */
+        nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            top: 0; width: 100%; 
+            z-index: 1000;
+            mix-blend-mode: difference;
+            color: white;
+        }
+        .logo { font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.5rem; letter-spacing: -1px; }
+
+        /* --- CINEMATIC HERO --- */
+        .hero-section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1800&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--earth));
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 1400px; }
+        
+        .hero-label {
+            font-family: 'Space Grotesk';
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--accent);
+            border-left: 2px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk';
+            font-size: clamp(4rem, 12vw, 9rem);
+            line-height: 0.9;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            max-width: 600px;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 50px;
+        }
+
+        .scroll-indicator {
+            position: absolute; bottom: 40px; right: 5%;
+            font-family: 'Space Grotesk';
+            font-size: 0.8rem;
+            transform: rotate(90deg);
+            transform-origin: right bottom;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .scroll-line { width: 50px; height: 1px; background: white; }
+
+        /* --- THE PROCESS (BIG STRIPS) --- */
+        .process-strip {
+            padding: 100px 5%;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            transition: background 0.3s;
+        }
+        
+        .process-strip:hover { background: rgba(255,255,255,0.02); }
+
+        .process-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.5fr 1.5fr 1fr;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        @media(max-width: 900px) { .process-content { grid-template-columns: 1fr; } }
+
+        .big-number {
+            font-family: 'Space Grotesk';
+            font-size: 8rem;
+            line-height: 1;
+            color: rgba(255,255,255,0.05);
+            font-weight: 700;
+        }
+
+        .process-info h2 {
+            font-family: 'Space Grotesk';
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .process-info p { font-size: 1.2rem; opacity: 0.7; max-width: 500px; }
+
+        .tools-display { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+        .tool-pill { border: 1px solid rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; }
+
+        /* --- DASHBOARD SECTION --- */
+        .dashboard-container {
+            background: var(--cream);
+            color: var(--earth);
+            border-radius: 60px 60px 0 0;
+            padding: 100px 5%;
+            min-height: 100vh;
+            position: relative;
+            margin-top: -50px;
+            z-index: 10;
+        }
+
+        .dashboard-header {
+            max-width: 1400px; margin: 0 auto 60px;
+            display: flex; justify-content: space-between; align-items: flex-end;
+            border-bottom: 2px solid var(--earth);
+            padding-bottom: 20px;
+        }
+        .dashboard-header h2 { font-family: 'Space Grotesk'; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; }
+
+        /* Data Controls (New) */
+        .data-controls {
+            display: flex; gap: 15px; align-items: center;
+        }
+        .control-btn {
+            background: none; border: 1px solid var(--earth); padding: 8px 15px;
+            border-radius: 50px; cursor: pointer; font-size: 0.85rem;
+            font-weight: 700; color: var(--earth); transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .control-btn:hover { background: var(--earth); color: var(--cream); }
+        .control-btn.danger:hover { background: #d00000; border-color: #d00000; color: white; }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media(max-width: 1000px) { .dashboard-grid { grid-template-columns: 1fr; } }
+
+        .field-recorder {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            position: sticky; top: 100px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-weight: 800; font-size: 0.8rem; margin-bottom: 10px; letter-spacing: 1px; color: var(--leaf); text-transform: uppercase; }
+        
+        input, select, textarea {
+            width: 100%; background: #f4f4f4; border: 2px solid transparent; padding: 15px; border-radius: 12px; font-family: 'Plus Jakarta Sans'; font-size: 1rem; color: var(--earth); transition: 0.3s;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; background: white; border-color: var(--leaf); }
+
+        .big-btn {
+            width: 100%; padding: 20px; background: var(--leaf); color: white; font-family: 'Space Grotesk'; font-size: 1.2rem; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .big-btn:hover { background: var(--moss); transform: scale(1.02); }
+
+        .log-display {
+            background: rgba(255,255,255,0.5); border-radius: 30px; padding: 40px; min-height: 400px;
+        }
+
+        .record-card {
+            background: white; padding: 25px; border-radius: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--leaf); animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .record-date { font-weight: 800; font-size: 1.2rem; color: var(--earth); }
+        .record-phase { font-size: 0.9rem; color: var(--leaf); text-transform: uppercase; letter-spacing: 1px; }
+        .record-stat { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 700; color: var(--leaf); }
+
+        /* --- VIDEO SECTION --- */
+        .video-section { background: var(--white); color: var(--earth); padding: 100px 5%; }
+        .section-header { margin-bottom: 60px; max-width: 1400px; margin-left: auto; margin-right: auto; }
+        .section-header h2 { font-family: 'Space Grotesk'; font-size: 4rem; margin-bottom: 20px; }
+        .section-header p { font-size: 1.2rem; max-width: 600px; opacity: 0.7; }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
+        .video-card { background: #eee; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; background: black; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .video-caption { padding: 20px; background: white; font-family: 'Space Grotesk'; font-weight: 700; border-top: 1px solid #eee; }
+        .video-tag { font-size: 0.7rem; color: var(--leaf); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+
+        /* --- KNOWLEDGE BASE --- */
+        .knowledge-section { background: var(--earth); color: var(--cream); padding: 100px 5%; }
+        .accordion-container { max-width: 1000px; margin: 0 auto; }
+        details { border-bottom: 1px solid rgba(255,255,255,0.2); padding: 30px 0; cursor: pointer; }
+        summary { font-family: 'Space Grotesk'; font-size: 2.5rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-weight: 300; transition: 0.3s; }
+        details[open] summary::after { transform: rotate(45deg); }
+        .answer { padding-top: 20px; font-size: 1.2rem; line-height: 1.8; opacity: 0.8; max-width: 80%; }
+
+        /* --- CULINARY LAB --- */
+        .culinary-section { background: var(--charcoal); color: white; padding: 120px 5%; }
+        .recipe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1400px; margin: 60px auto 0; }
+        @media(max-width: 800px) { .recipe-grid { grid-template-columns: 1fr; } }
+        .recipe-card { border: 1px solid rgba(255,255,255,0.1); padding: 40px; border-radius: 0; transition: 0.3s; }
+        .recipe-card:hover { background: rgba(255,255,255,0.05); border-color: var(--accent); }
+        .recipe-tag { display: inline-block; padding: 5px 15px; border: 1px solid var(--accent); color: var(--accent); border-radius: 50px; font-size: 0.8rem; margin-bottom: 20px; text-transform: uppercase; }
+        .recipe-title { font-family: 'Space Grotesk'; font-size: 2.5rem; margin-bottom: 15px; }
+
+        footer { padding: 50px 5%; background: black; color: rgba(255,255,255,0.4); text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HUNAR.HUB</div>
+        <a href="class6.html" style="color: white; text-decoration: none; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px;">MENU</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-label">Class VI &bull; Vocational Education</div>
+            <h1>KITCHEN<br>GARDEN</h1>
+            <p class="hero-subtitle">A hands-on journey from soil to sustenance. Documenting the growth of life forms in our campus environment.</p>
+        </div>
+        <div class="scroll-indicator">
+            SCROLL TO BEGIN <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- PROCESS STRIPS -->
+    <section class="process-strip">
+        <div class="process-content">
+            <div class="big-number">01</div>
+            <div class="process-info">
+                <h2>Site Planning</h2>
+                <p>Locate a 2x2m plot with adequate sunlight drainage. The foundation of all growth lies in choosing the right bed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-strip">
+        <div class="process-content">
+            <div class="big-number">02</div>
+            <div class="process-info">
+                <h2>Tool Selection</h2>
+                <p>Identify and select the correct implements for soil leveling and weeding.</p>
+                <div class="tools-display">
+                    <div class="tool-pill">Khrupa</div>
+                    <div class="tool-pill">Spade</div>
+                    <div class="tool-pill">Garden Rake</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-strip">
+        <div class="process-content">
+            <div class="big-number">03</div>
+            <div class="process-info">
+                <h2>Seed Sowing</h2>
+                <p>Sow seasonal seeds like Methi or Palak at a 10cm row distance to ensure healthy root development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DASHBOARD -->
+    <section class="dashboard-container">
+        <div class="dashboard-header">
+            <h2>FIELD LOG</h2>
+            
+            <!-- NEW: DATA CONTROLS -->
+            <div class="data-controls">
+                <button onclick="downloadBackup()" class="control-btn" title="Download to PC">⬇ Save Backup File</button>
+                <label for="restoreFile" class="control-btn" style="cursor: pointer;" title="Load from PC">⬆ Restore Backup</label>
+                <input type="file" id="restoreFile" style="display: none;" onchange="restoreBackup(this)" accept=".json">
+                <button onclick="clearLog()" class="control-btn danger">✕ Reset</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <aside class="field-recorder">
+                <div class="input-group">
+                    <label>Observation Date</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="input-group">
+                    <label>Current Phase</label>
+                    <select id="phase">
+                        <option value="Soil Preparation">Soil Preparation</option>
+                        <option value="Sowing">Sowing Seeds</option>
+                        <option value="Germination">Germination</option>
+                        <option value="Vegetative">Vegetative Growth</option>
+                        <option value="Harvest">Harvesting</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Height (cm)</label>
+                    <input type="number" id="height" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label>Field Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Describe leaf color, pests, or soil texture..."></textarea>
+                </div>
+                <button class="big-btn" onclick="addEntry()">ADD RECORD</button>
+            </aside>
+
+            <div class="log-display" id="logContainer">
+                <div style="opacity:0.5; font-size:1.5rem; font-family:'Space Grotesk';">No records found. Begin your research.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO EVIDENCE -->
+    <section class="video-section">
+        <div class="section-header">
+            <h2>Live Field Recordings</h2>
+            <p>Authentic footage from student projects and vocational demonstrations.</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/PCrHQVtHqks" title="School Kitchen Garden" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption"><span class="video-tag">Student Project</span>KV School Kitchen Garden Tour</div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/eZc7S5TRI4A" title="Sowing Methi" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption"><span class="video-tag">Methodology</span>Sowing Methi (Fenugreek) Seeds</div>
+            </div>
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/zXYqWEqhquY" title="Harvesting Palak" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-caption"><span class="video-tag">Harvest Cycle</span>Harvesting Palak (Spinach)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KNOWLEDGE BASE -->
+    <section class="knowledge-section">
+        <div class="section-header" style="text-align: center; margin-bottom: 80px;">
+            <h2 style="color: var(--accent);">Agronomy Knowledge</h2>
+            <p style="margin: 0 auto; color: white;">Scientific best practices for maintaining a healthy yield.</p>
+        </div>
+        <div class="accordion-container">
+            <details>
+                <summary>Irrigation Protocols</summary>
+                <div class="answer">Watering should be done early in the morning or late evening to prevent evaporation. Avoid waterlogging as it may rot the roots of Methi and Palak.</div>
+            </details>
+            <details>
+                <summary>Pest Management</summary>
+                <div class="answer">Look for aphids or whiteflies on the underside of leaves. Use a mild neem oil solution mixed with water as a natural pesticide if infestation is observed.</div>
+            </details>
+            <details>
+                <summary>Soil Nutrition</summary>
+                <div class="answer">Enrich soil with vermicompost every 15 days. Nitrogen-rich soil is essential for leafy vegetables to maintain their green color and vegetative growth.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- CULINARY LAB -->
+    <section class="culinary-section">
+        <div class="section-header">
+            <h2 style="color:white;">The Culinary Lab</h2>
+            <p style="color: rgba(255,255,255,0.6);">Vocational application: Transforming raw harvest into nutrition.</p>
+        </div>
+        <div class="recipe-grid">
+            <div class="recipe-card">
+                <span class="recipe-tag">Harvest Application 01</span>
+                <h3 class="recipe-title">Methi Thepla</h3>
+                <p style="opacity: 0.7; margin-bottom: 20px;">A staple Gujarati flatbread using fresh fenugreek leaves.</p>
+                <ul style="padding-left: 20px; line-height: 1.8; opacity: 0.8;">
+                    <li>Wash Methi leaves thoroughly.</li><li>Mix with wheat flour, spices, and curd.</li><li>Knead soft dough and roast on skillet.</li>
+                </ul>
+            </div>
+            <div class="recipe-card">
+                <span class="recipe-tag">Harvest Application 02</span>
+                <h3 class="recipe-title">Palak Soup</h3>
+                <p style="opacity: 0.7; margin-bottom: 20px;">Rich in iron and vitamins, suitable for mid-day meals.</p>
+                <ul style="padding-left: 20px; line-height: 1.8; opacity: 0.8;">
+                    <li>Blanch spinach leaves in boiling water.</li><li>Blend into a smooth green puree.</li><li>Simmer with milk, salt, and pepper.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Hunar Hub &bull; Department of Vocational Education &bull; Class VI Curriculum</p>
+    </footer>
+
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+
+        // 1. LOAD FROM LOCAL STORAGE (The "Local Server")
+        window.onload = function() {
+            displayEntries();
+        };
+
+        function addEntry() {
+            const entry = {
+                date: document.getElementById('date').value,
+                phase: document.getElementById('phase').value,
+                height: document.getElementById('height').value,
+                notes: document.getElementById('notes').value
+            };
+
+            if(!entry.date || !entry.height || !entry.notes) {
+                alert("Please complete all field observations.");
+                return;
+            }
+
+            // 2. SAVE TO LOCAL STORAGE (Automatic Persistence)
+            let entries = JSON.parse(localStorage.getItem('bigGardenLogs')) || [];
+            entries.push(entry);
+            entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            localStorage.setItem('bigGardenLogs', JSON.stringify(entries));
+            displayEntries();
+            
+            document.getElementById('height').value = '';
+            document.getElementById('notes').value = '';
+        }
+
+        function displayEntries() {
+            const entries = JSON.parse(localStorage.getItem('bigGardenLogs')) || [];
+            const container = document.getElementById('logContainer');
+            container.innerHTML = '';
+
+            if(entries.length === 0) {
+                container.innerHTML = '<div style="opacity:0.5; font-size:1.5rem; font-family:\'Space Grotesk\'; padding:20px;">No records found. Begin your research.</div>';
+                return;
+            }
+
+            entries.forEach(item => {
+                const card = `
+                <div class="record-card">
+                    <div style="flex:1;">
+                        <div class="record-phase">${item.phase}</div>
+                        <div class="record-date">${item.date}</div>
+                        <div style="margin-top:5px; opacity:0.8; font-size:0.95rem;">${item.notes}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; color:#aaa;">Growth</div>
+                        <div class="record-stat">${item.height}<span style="font-size:1rem;">cm</span></div>
+                    </div>
+                </div>`;
+                container.innerHTML += card;
+            });
+        }
+
+        // --- NEW FEATURES FOR "PC SERVER" FEEL ---
+
+        // 3. BACKUP TO FILE (Physical file on PC)
+        function downloadBackup() {
+            const data = localStorage.getItem('bigGardenLogs');
+            if(!data || data === '[]') {
+                alert("No data to back up yet!");
+                return;
+            }
+            
+            const blob = new Blob([data], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'kitchen-garden-log-' + new Date().toISOString().slice(0,10) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // 4. RESTORE FROM FILE (Recover deleted data)
+        function restoreBackup(input) {
+            const file = input.files[0];
+            if(!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if(Array.isArray(data)) {
+                        if(confirm("This will replace current logs with the backup file. Proceed?")) {
+                            localStorage.setItem('bigGardenLogs', JSON.stringify(data));
+                            displayEntries();
+                            alert("Data restored successfully from PC backup.");
+                        }
+                    } else {
+                        alert("Invalid backup file.");
+                    }
+                } catch(err) {
+                    alert("Error reading file: " + err);
+                }
+            };
+            reader.readAsText(file);
+            input.value = ''; // Reset input
+        }
+
+        function clearLog() {
+            if(confirm("⚠️ Warning: This deletes data from your browser storage.\n\nMake sure you have downloaded a backup first!")) {
+                localStorage.removeItem('bigGardenLogs');
+                displayEntries();
+            }
+        }
+    </script>
+</body>
+</html>

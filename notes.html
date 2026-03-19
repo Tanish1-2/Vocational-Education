@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor's Notes | Hunar Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-bean: #7f5539;
+            --camel: #a68a64;
+            --almond-cream: #ede0d4;
+            --ebony: #414833;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--almond-cream);
+            color: var(--ebony);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(237, 224, 212, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(127, 85, 57, 0.2);
+        }
+
+        .logo { font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.5rem; color: var(--ebony); text-decoration: none; }
+        .nav-links a { margin-left: 30px; text-decoration: none; color: var(--ebony); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* --- HEADER --- */
+        header { padding: 80px 8% 40px; text-align: left; }
+        header h1 { font-family: 'Space Grotesk'; font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0; line-height: 1; }
+        header p { color: var(--camel); font-weight: 800; margin-top: 15px; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* --- MENTOR QUOTE --- */
+        .mentor-box {
+            margin: 0 8% 60px;
+            padding: 40px;
+            background: var(--ebony);
+            color: var(--almond-cream);
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .mentor-avatar {
+            width: 120px; /* Slightly larger for better visibility */
+            height: 120px;
+            background: var(--camel);
+            border-radius: 50%;
+            overflow: hidden; /* Vital for clipping the image to a circle */
+            border: 4px solid rgba(255,255,255,0.2);
+            flex-shrink: 0; /* Prevents shrinking on mobile */
+        }
+
+        /* THE FIX: Ensures image covers the circle perfectly */
+        .mentor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mentor-text blockquote {
+            margin: 0;
+            font-size: 1.2rem;
+            font-style: italic;
+            font-family: 'Space Grotesk';
+            line-height: 1.6;
+        }
+
+        /* --- NOTES GRID --- */
+        .notes-grid {
+            padding: 0 8% 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .note-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(127, 85, 57, 0.1);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .note-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(65, 72, 51, 0.1);
+            border-color: var(--camel);
+        }
+
+        .note-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--camel);
+            margin-bottom: 15px;
+        }
+
+        .note-card h3 { font-family: 'Space Grotesk'; font-size: 1.5rem; margin: 0 0 15px; }
+        .note-card p { font-size: 0.95rem; opacity: 0.8; margin-bottom: 30px; }
+
+        .download-link {
+            text-decoration: none;
+            color: var(--ebony);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .download-link:hover { color: var(--coffee-bean); }
+
+        /* --- PDF VIEWER --- */
+        #pdf-viewer-container {
+            display: none;
+            position: fixed; /* Fixed to center on screen */
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 90%;
+            background: white;
+            padding: 20px;
+            border-radius: 30px;
+            border: 2px solid var(--camel);
+            box-shadow: 0 0 100px rgba(0,0,0,0.5);
+            z-index: 2000;
+        }
+
+        .pdf-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .mentor-box { grid-template-columns: 1fr; text-align: center; }
+            .mentor-avatar { margin: 0 auto 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">HUNAR.HUB</a>
+        <div class="nav-links">
+            <a href="about.html">About</a>
+            <a href="resources.html">Resources</a>
+            <a href="notes.html" style="color: var(--coffee-bean);">Notes</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+    </nav>
+
+    <header>
+        <p>Expert Insights</p>
+        <h1>Study Vault.</h1>
+    </header>
+
+    <section class="mentor-box">
+        <div class="mentor-avatar">
+            <!-- Ensure this path is correct relative to your HTML file -->
+            <img src="assets/Pfp.jpg" alt="Mr. Khemraj Nandanwar">
+        </div>
+        <div class="mentor-text">
+            <blockquote>"The true essence of vocational education lies in the precision of the hand and the clarity of the mind. These notes are your companions in that journey."</blockquote>
+            <p style="margin-top: 15px; font-weight: 700; color: var(--camel);">— MR. KHEMRAJ NANDANWAR</p>
+        </div>
+    </section>
+
+    <main class="notes-grid">
+        <div class="note-card">
+            <div>
+                <div class="note-tag">Class VI / Kitchen Gardening</div>
+                <h3>Soil & Composting 101</h3>
+                <p>Detailed steps on creating the perfect nutrient mix.</p>
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button onclick="viewPDF('assets/KITCHEN-GARDENING.pdf')" class="download-link" style="background:none; border:none; font-family:inherit;">
+                    PREVIEW <span>👁️</span>
+                </button>
+                <a href="assets/KITCHEN-GARDENING.pdf" download class="download-link">
+                    DOWNLOAD <span>↓</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- PDF OVERLAY -->
+    <div id="pdf-viewer-container">
+        <div class="pdf-header">
+            <h3 style="margin:0; font-family: 'Space Grotesk';">Document Viewer</h3>
+            <button onclick="closePDF()" style="background: var(--ebony); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 700;">CLOSE</button>
+        </div>
+        <iframe id="pdf-frame" src="" width="100%" height="90%" style="border-radius: 15px; border: none;"></iframe>
+    </div>
+
+    <script>
+        function viewPDF(file) {
+            const container = document.getElementById('pdf-viewer-container');
+            const frame = document.getElementById('pdf-frame');
+            
+            frame.src = file;
+            container.style.display = 'block';
+        }
+
+        function closePDF() {
+            document.getElementById('pdf-viewer-container').style.display = 'none';
+            document.getElementById('pdf-frame').src = '';
+        }
+    </script>
+
+    <footer style="padding: 60px 8%; background: var(--ebony); color: var(--white); text-align: center;">
+        <p style="opacity: 0.6; font-size: 0.8rem;">&copy; 2026 Hunar Hub | Educational Resource Portal</p>
+    </footer>
+
+</body>
+</html>

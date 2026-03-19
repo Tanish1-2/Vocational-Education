@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library | Hunar Hub KV No. 4 Sagar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-bean: #7f5539;
+            --camel: #a68a64;
+            --almond-cream: #ede0d4;
+            --dusty-olive: #656d4a;
+            --ebony: #414833;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.4);
+            --soft-shadow: 0 10px 40px rgba(65, 72, 51, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--almond-cream); 
+            color: var(--ebony);
+            line-height: 1.6;
+        }
+
+        /* Modern Navigation */
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(237, 224, 212, 0.8);
+            backdrop-filter: blur(15px);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(127, 85, 57, 0.1);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--ebony);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--coffee-bean);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Header */
+        .res-hero {
+            padding: 80px 8% 40px;
+            text-align: left;
+        }
+
+        .res-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--ebony);
+            margin-bottom: 10px;
+        }
+
+        .res-hero p {
+            color: var(--camel);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        /* Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 0 8% 100px;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .sidebar-box {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--white);
+        }
+
+        .sidebar h3 {
+            font-family: 'Space Grotesk';
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--coffee-bean);
+        }
+
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 15px; }
+        .sidebar a {
+            text-decoration: none;
+            color: var(--ebony);
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+        .sidebar a:hover { opacity: 1; color: var(--camel); }
+
+        /* Content Area */
+        .section-label {
+            font-family: 'Space Grotesk';
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-label::after {
+            content: '';
+            height: 1px;
+            background: var(--camel);
+            flex-grow: 1;
+            opacity: 0.3;
+        }
+
+        /* Book Grid */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .book-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--soft-shadow);
+            border-color: var(--camel);
+        }
+
+        .book-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--camel);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .book-card h2 {
+            font-family: 'Space Grotesk';
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .book-card p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 25px;
+        }
+
+        .pdf-btn {
+            background: var(--ebony);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .pdf-btn:hover { background: var(--coffee-bean); }
+
+        /* Toolkit List */
+        .toolkit-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .toolkit-card {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--white);
+        }
+
+        .tool-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(127, 85, 57, 0.1);
+        }
+
+        .tool-item:last-child { border: none; }
+
+        .tool-name { font-weight: 600; font-size: 0.95rem; }
+
+        .tool-link {
+            text-decoration: none;
+            color: var(--camel);
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        footer {
+            background: var(--ebony);
+            color: var(--almond-cream);
+            padding: 60px 8%;
+            text-align: center;
+            border-radius: 50px 50px 0 0;
+        }
+
+        @media (max-width: 1000px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .toolkit-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">HUNAR.HUB</a>
+        <a href="index.html" class="back-link">Return Home</a>
+    </nav>
+
+    <header class="res-hero">
+        <p>Resource Repository</p>
+        <h1>The Digital Library.</h1>
+    </header>
+
+    <main class="main-layout">
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <h3>DIRECTORY</h3>
+                <ul>
+                    <li><a href="#curriculum">Curriculum Books</a></li>
+                    <li><a href="#templates">Documentation</a></li>
+                    <li><a href="#guidelines">Assessment Rules</a></li>
+                    <li><a href="#calendar">Activity Calendar</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="content-area">
+            
+            <h2 id="curriculum" class="section-label">Official Curriculum</h2>
+            <div class="book-grid">
+                <div class="book-card">
+                    <div>
+                        <div class="book-tag">Module VI</div>
+                        <h2>Kaushal Bodh 6</h2>
+                        <p>Foundational module covering Paper Craft, Basic Gardening, and Introduction to Measurement.</p>
+                    </div>
+                    <a href="https://cbseacademic.nic.in/web_material/Curriculum26/publication/middle/KaushalBodh6.pdf" target="_blank" class="pdf-btn">Download PDF</a>
+                </div>
+
+                <div class="book-card">
+                    <div>
+                        <div class="book-tag">Module VII</div>
+                        <h2>Kaushal Bodh 7</h2>
+                        <p>Intermediate module focused on Electrical Safety, Soil Types, and Basic Carpentry Tools.</p>
+                    </div>
+                    <a href="https://cbseacademic.nic.in/web_material/Curriculum26/publication/middle/KaushalBodh7.pdf" target="_blank" class="pdf-btn">Download PDF</a>
+                </div>
+
+                <div class="book-card">
+                    <div>
+                        <div class="book-tag">Module VIII</div>
+                        <h2>Kaushal Bodh 8</h2>
+                        <p>Advanced module on Hydroponics, Electronics (Soldering), and Sustainable Development.</p>
+                    </div>
+                    <a href="https://cbseacademic.nic.in/web_material/Curriculum26/publication/middle/KaushalBodh8.pdf" target="_blank" class="pdf-btn">Download PDF</a>
+                </div>
+            </div>
+
+            <h2 id="templates" class="section-label">Toolkit & Templates</h2>
+            <div class="toolkit-container">
+                
+                <div class="toolkit-card">
+                    <p class="book-tag" style="margin-bottom: 20px;">Documentation</p>
+                    <div class="tool-item">
+                        <span class="tool-name">Project Logbook Template</span>
+                        <a href="documents.html#logbook" class="tool-link">View</a>
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">Observation Sheet</span>
+                        <a href="documents.html#observation" class="tool-link">View</a>
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">Lab Equipment Request</span>
+                        <a href="documents.html#request" class="tool-link">View</a>
+                    </div>
+                </div>
+
+                <div id="guidelines" class="toolkit-card">
+                    <p class="book-tag" style="margin-bottom: 20px;">Safety & Assessment</p>
+                    <div class="tool-item">
+                        <span class="tool-name">Marking Scheme</span>
+                        <a href="documents.html#marking" class="tool-link">View</a>
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">Lab Safety Manual v2.0</span>
+                        <a href="documents.html#safety" class="tool-link">View</a>
+                    </div>
+                    <div class="tool-item">
+                        <span class="tool-name">Bagless Day Activities</span>
+                        <a href="documents.html#bagless" class="tool-link">View</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="font-family: 'Space Grotesk'; font-size: 1.2rem; margin-bottom: 10px;">Hunar Hub</div>
+        <p style="opacity: 0.6; font-size: 0.8rem;">Kendriya Vidyalaya No. 4 DHSGVV Sagar</p>
+        <p style="font-size: 0.7rem; margin-top: 20px; letter-spacing: 1px; opacity: 0.4;">ENGINEERED BY CODEVOGUE</p>
+    </footer>
+
+</body>
+</html>
